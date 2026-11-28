@@ -8,6 +8,7 @@ import java.sql.Statement;
 public class DeleteExampleOne {
     public static void main(String[] args) throws ClassNotFoundException, SQLException {
 
+<<<<<<< HEAD
         int id = 3;
 
 
@@ -15,6 +16,8 @@ public class DeleteExampleOne {
         //2. Get the connection.
         //3. Create Statement.
         //4.Execute statement.
+=======
+>>>>>>> ffff37dcc63027b61005230bea5b0fb1e32054c2
 
         Class.forName("com.mysql.cj.jdbc.Driver");
         Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/testdb","root","pratyasha2610");
