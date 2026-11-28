@@ -10,6 +10,10 @@ public class InsertExampleTwo {
 
     public static void main(String[] args) {
 
+        int id = 3;
+        int age = 25;
+        String name = "Suraj";
+
         Properties properties = new Properties();
 
         InputStream input = InsertExampleTwo.class
@@ -46,7 +50,7 @@ public class InsertExampleTwo {
             stmt = conn.createStatement();
 
             String query = "INSERT INTO student (ID, NAME, AGE) " +
-                    "VALUES (6, 'Abhijeet', 20)";
+                    "VALUES ("+id+" ,'"+name+"' , "+age+")";
 
             int rows = stmt.executeUpdate(query);
 

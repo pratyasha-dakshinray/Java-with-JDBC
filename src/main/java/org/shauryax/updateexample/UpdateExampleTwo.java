@@ -47,8 +47,11 @@ public class UpdateExampleTwo {
             );
 
             stmt = conn.createStatement();
+            int id = 5;
+            int age = 28;
+            String name = "Ayesha";
 
-            String query = "UPDATE student SET NAME = 'Abhishek', AGE = 25 where id = 4";
+            String query = "UPDATE student SET NAME = '"+name+"', AGE = "+age+" where id = " + id;
 
             int rows = stmt.executeUpdate(query);
 

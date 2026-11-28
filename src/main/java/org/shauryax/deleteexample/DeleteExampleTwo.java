@@ -15,11 +15,8 @@ public class DeleteExampleTwo {
 
         Properties properties = new Properties();
 
-        InputStream input = DeleteExampleTwo.class
-                .getClassLoader()
-                .getResourceAsStream("application.properties");
+        InputStream input = DeleteExampleTwo.class.getClassLoader().getResourceAsStream("application.properties");
 
-        // 1. Load properties file
         if (input == null) {
             throw new RuntimeException("application.properties file not found!");
         }
@@ -36,10 +33,10 @@ public class DeleteExampleTwo {
         Statement stmt = null;
 
         try {
-            // 2. Load the driver
+
             Class.forName(properties.getProperty("mysql.driver.name"));
 
-            // 3. Establish connection
+
             conn = DriverManager.getConnection(
                     properties.getProperty("mysql.url"),
                     properties.getProperty("mysql.user.name"),
@@ -48,7 +45,8 @@ public class DeleteExampleTwo {
 
             stmt = conn.createStatement();
 
-            String query = "DELETE FROM student WHERE id = 7";
+            int id = 0;
+            String query = "DELETE FROM student WHERE id =" + id;
 
             int rows = stmt.executeUpdate(query);
 

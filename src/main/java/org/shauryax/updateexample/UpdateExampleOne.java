@@ -8,12 +8,20 @@ import java.sql.Statement;
 public class UpdateExampleOne {
     public static void main(String[] args) throws ClassNotFoundException, SQLException {
 
+        String name = "Aditya Kumar" ;
+        int id = 4;
+        int age = 30;
+
 
         Class.forName("com.mysql.cj.jdbc.Driver");
         Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/testdb","root","pratyasha2610");
         Statement smt =  conn.createStatement();
-        int rs = smt.executeUpdate("UPDATE student SET NAME = 'Abhishek', AGE = 25 Where id = 5");
-        System.out.println("Updated records from student where id = 5");
+        String query = "UPDATE student SET NAME = '"+name+"', AGE = "+age+"  Where id =" + id;
+        System.out.println("Query = " + query);
+
+        int rs = smt.executeUpdate(query);
+        System.out.println(rs + " record updated successfully!");
+        System.out.println("Updated records from student where id = " + id);
 
 
 
